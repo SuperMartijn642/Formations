@@ -1,6 +1,7 @@
 package com.supermartijn642.formations.tools.template;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import com.supermartijn642.core.ClientUtils;
 import com.supermartijn642.core.block.BlockShape;
 import com.supermartijn642.core.render.RenderUtils;
@@ -19,7 +20,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
@@ -123,14 +123,14 @@ public class TemplateRenderer {
         poseStack.pushPose();
         poseStack.translate(area.minX - 0.1, center.y, center.z);
         poseStack.scale(1, zScaling, zScaling);
-        poseStack.mulPose(new Quaternionf().rotateAxis((float)Math.PI / 2, 0, 1, 0));
+        poseStack.rotate(Axis.YP, (float)Math.PI / 2);
         output.submitText(poseStack, -nameWidth / 2f, -renderer.lineHeight / 2f, FormattedCharSequence.forward(name, Style.EMPTY), false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, 0xC8FFFFFF, 0, 0);
         poseStack.popPose();
         // East
         poseStack.pushPose();
         poseStack.translate(area.maxX + 0.1, center.y, center.z);
         poseStack.scale(1, zScaling, -zScaling);
-        poseStack.mulPose(new Quaternionf().rotateAxis((float)Math.PI / 2, 0, 1, 0));
+        poseStack.rotate(Axis.YP, (float)Math.PI / 2);
         output.submitText(poseStack, -nameWidth / 2f, -renderer.lineHeight / 2f, FormattedCharSequence.forward(name, Style.EMPTY), false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, 0xC8FFFFFF, 0, 0);
         poseStack.popPose();
     }
