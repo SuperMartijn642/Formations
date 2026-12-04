@@ -30,7 +30,7 @@ public class FormationsSinglePoolElement extends SinglePoolElement {
     private final int ground_level;
 
     protected FormationsSinglePoolElement(Either<Identifier,StructureTemplate> either, Holder<StructureProcessorList> holder, StructureTemplatePool.Projection projection, int groundLevel){
-        super(either, holder, projection, Optional.empty());
+        super(either, holder, projection, Optional.empty(), Optional.empty());
         this.ground_level = groundLevel;
     }
 
