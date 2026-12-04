@@ -1,8 +1,6 @@
 package com.supermartijn642.formations.tools.loot_table;
 
-import com.supermartijn642.core.ClientUtils;
 import com.supermartijn642.core.CoreSide;
-import com.supermartijn642.core.gui.WidgetScreen;
 import com.supermartijn642.core.network.BasePacket;
 import com.supermartijn642.core.network.PacketContext;
 import net.minecraft.core.BlockPos;
@@ -42,6 +40,6 @@ public class OpenLootTableScreenPacket implements BasePacket {
     @Override
     public void handle(PacketContext context){
         if(context.getHandlingSide() == CoreSide.CLIENT)
-            ClientUtils.displayScreen(WidgetScreen.of(new LootTableEditingScreen(this.pos, this.original)));
+            LootTableScreenOpener.open(this.pos, this.original);
     }
 }

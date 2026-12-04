@@ -2,10 +2,8 @@ package com.supermartijn642.formations.tools.template;
 
 import com.supermartijn642.core.ClientUtils;
 import com.supermartijn642.core.TextComponents;
-import com.supermartijn642.core.gui.WidgetScreen;
 import com.supermartijn642.core.item.BaseItem;
 import com.supermartijn642.core.item.ItemProperties;
-import com.supermartijn642.formations.tools.template.screen.TemplateEditingScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +32,7 @@ public class TemplateEditorItem extends BaseItem {
         if(player.isShiftKeyDown()){
             if(level.isClientSide()){
                 if(TemplateRenderer.selectionDimension == level.dimension() && TemplateRenderer.selectionPos1 != null && TemplateRenderer.selectionPos2 != null)
-                    ClientUtils.displayScreen(WidgetScreen.of(new TemplateEditingScreen(null)));
+                    TemplateEditorScreens.open(null);
                 else
                     player.sendOverlayMessage(TextComponents.translation("formations.template.edit.no_selection").color(ChatFormatting.RED).get());
             }
@@ -47,7 +45,7 @@ public class TemplateEditorItem extends BaseItem {
         // If the player was aiming at a template, open the editor screen
         Template template = TemplateRenderer.getAimedAtTemplate();
         if(template != null)
-            ClientUtils.displayScreen(WidgetScreen.of(new TemplateEditingScreen(template)));
+            TemplateEditorScreens.open(template);
     }
 
     @Override
@@ -56,7 +54,7 @@ public class TemplateEditorItem extends BaseItem {
             if(player.isShiftKeyDown()){
                 // Open the editor menu
                 if(TemplateRenderer.selectionDimension == level.dimension() && TemplateRenderer.selectionPos1 != null && TemplateRenderer.selectionPos2 != null)
-                    ClientUtils.displayScreen(WidgetScreen.of(new TemplateEditingScreen(null)));
+                    TemplateEditorScreens.open(null);
                 else
                     player.sendOverlayMessage(TextComponents.translation("formations.template.edit.no_selection").color(ChatFormatting.RED).get());
                 return InteractionFeedback.SUCCESS;
