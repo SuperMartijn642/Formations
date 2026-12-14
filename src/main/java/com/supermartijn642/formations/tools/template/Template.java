@@ -7,6 +7,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -97,8 +98,7 @@ public class Template {
         }
 
         // Create a structure template and record the blocks in the world
-        StructureTemplate structure = new StructureTemplate();
-        structure.fillFromWorld(level, new BlockPos((int)this.area.minX, (int)this.area.minY, (int)this.area.minZ), new Vec3i((int)this.area.getXsize(), (int)this.area.getYsize(), (int)this.area.getZsize()), true, List.of(Blocks.STRUCTURE_VOID));
+        StructureTemplate structure = StructureTemplate.createFromWorld((ServerLevel)level, new BlockPos((int)this.area.minX, (int)this.area.minY, (int)this.area.minZ), new Vec3i((int)this.area.getXsize(), (int)this.area.getYsize(), (int)this.area.getZsize()), "?", true, List.of(Blocks.STRUCTURE_VOID));
         // Convert the structure template to nbt
         CompoundTag data = structure.save(new CompoundTag());
         // Write the nbt to the output file

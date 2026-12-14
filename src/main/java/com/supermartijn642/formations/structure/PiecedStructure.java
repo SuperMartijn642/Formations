@@ -7,7 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.supermartijn642.formations.FormationsStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Rotation;
@@ -94,7 +94,7 @@ public class PiecedStructure extends Structure {
         StructureTemplateManager templateManager = context.structureTemplateManager();
         LevelHeightAccessor levelHeightAccessor = context.heightAccessor();
         WorldgenRandom random = context.random();
-        Registry<StructureTemplatePool> registry = context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        HolderGetter<StructureTemplatePool> registry = context.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
 
         PoolElementStructurePiece structurePiece = new PoolElementStructurePiece(templateManager, startElement, pos, startElement.getGroundLevelDelta(), rotation, startElement.getBoundingBox(templateManager, pos, rotation), LiquidSettings.APPLY_WATERLOGGING);
         BoundingBox boundingBox = structurePiece.getBoundingBox();
