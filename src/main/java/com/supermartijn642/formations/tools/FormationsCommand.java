@@ -9,6 +9,7 @@ import com.supermartijn642.formations.tools.template.TemplateManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -20,11 +21,13 @@ import java.util.function.Consumer;
  */
 public class FormationsCommand {
 
+    private static final PermissionCheck ADMIN_PERMISSION = new PermissionCheck.Require(Permissions.COMMANDS_ADMIN);
+
     public static void register(){
         NeoForge.EVENT_BUS.addListener((Consumer<RegisterCommandsEvent>)event ->
             event.getDispatcher().register(
                 Commands.literal("formations")
-                    .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                    .requires(Commands.hasPermission(ADMIN_PERMISSION))
                     .then(registerExportTemplates())
                     .then(registerDevMode())
             )
@@ -33,9 +36,11 @@ public class FormationsCommand {
 
     private static LiteralArgumentBuilder<CommandSourceStack> registerExportTemplates(){
         return Commands.literal("export")
-            .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN) && source.isPlayer())
+            .requires(Commands.hasPermission(ADMIN_PERMISSION))
             .executes(context -> {
                 CommandSourceStack source = context.getSource();
+                // NeoForge 26.4 only accepts PermissionProviderCheck as a requirement, so the player check moved here
+                source.getPlayerOrException();
                 Pair<Integer,Integer> successes = TemplateManager.get(source.getLevel()).exportAll();
                 if(successes.left() > 0 && successes.right() > 0)
                     source.sendFailure(TextComponents.translation("formations.command.export.success_fail", successes.left()).get());
