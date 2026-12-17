@@ -1,7 +1,6 @@
 package com.supermartijn642.formations.tools;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.supermartijn642.core.TextComponents;
 import com.supermartijn642.core.util.Pair;
@@ -9,6 +8,7 @@ import com.supermartijn642.formations.tools.template.TemplateManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.neoforged.neoforge.common.NeoForge;
@@ -61,9 +61,9 @@ public class FormationsCommand {
                 return Command.SINGLE_SUCCESS;
             })
             .then(
-                Commands.argument("enabled", BoolArgumentType.bool())
+                Commands.argument("enabled", BooleanArgument.bool())
                     .executes(context -> {
-                        FormationsLevelData.SERVER.setDevMode(BoolArgumentType.getBool(context, "enabled"));
+                        FormationsLevelData.SERVER.setDevMode(BooleanArgument.getBool(context, "enabled"));
                         context.getSource().sendSuccess(() -> TextComponents.translation("formations.command.dev_mode.set", TextComponents.translation("formations.command.dev_mode." + (FormationsLevelData.SERVER.isDevMode() ? "true" : "false")).color(FormationsLevelData.SERVER.isDevMode() ? ChatFormatting.GREEN : ChatFormatting.RED).get()).get(), false);
                         return Command.SINGLE_SUCCESS;
                     })
