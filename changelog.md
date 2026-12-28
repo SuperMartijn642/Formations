@@ -1,3 +1,6 @@
+### Formations 1.0.4.2
+- Fixed crash on startup when SuperMartijn642's Core Lib is not installed
+
 ### Formations 1.0.4.1
 - Fixed crash during world generation
 
