@@ -3,7 +3,6 @@ package com.supermartijn642.formations.tools.loot_table;
 import com.supermartijn642.core.CoreSide;
 import com.supermartijn642.core.network.BasePacket;
 import com.supermartijn642.core.network.PacketContext;
-import com.supermartijn642.formations.FormationsClient;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -41,6 +40,6 @@ public class OpenLootTableScreenPacket implements BasePacket {
     @Override
     public void handle(PacketContext context){
         if(context.getHandlingSide() == CoreSide.CLIENT)
-            FormationsClient.openLootTableScreen(this.pos, this.original);
+            LootTableScreenOpener.open(this.pos, this.original);
     }
 }
