@@ -1,3 +1,6 @@
+### Formations 1.0.4.1
+- Fixed crash during world generation
+
 ## Update to Minecraft 26.4
 
 ## Update to Minecraft 26.3
