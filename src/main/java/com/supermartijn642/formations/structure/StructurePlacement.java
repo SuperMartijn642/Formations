@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseColumn;
@@ -26,7 +25,7 @@ public enum StructurePlacement implements StringRepresentable {
     /**
      * At the highest solid blocks, but below oceans
      */
-    SURFACE((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 10, 3, BlockBehaviour.BlockStateBase::isSolid)),
+    SURFACE((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 10, 3, state -> state == NoiseColumn.SOLID)),
     /**
      * At the lowest solid blocks
      */
@@ -35,7 +34,7 @@ public enum StructurePlacement implements StringRepresentable {
             int highest = Math.min(context.chunkGenerator().getFirstOccupiedHeight(pos.getX(), pos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()), context.heightAccessor().getMaxY());
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             for(int y = context.heightAccessor().getMinY() + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir())
+                if(!column.isEmpty(y))
                     return pos.setY(y);
             }
             return null;
@@ -56,11 +55,11 @@ public enum StructurePlacement implements StringRepresentable {
     /**
      * At the highest water blocks
      */
-    ON_WATER((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 1, 1, state -> state.is(Blocks.WATER))),
+    ON_WATER((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 1, 1, state -> state != NoiseColumn.SOLID && state.is(Blocks.WATER))),
     /**
      * At the highest lava blocks
      */
-    ON_LAVA((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 1, 1, state -> state.is(Blocks.LAVA))),
+    ON_LAVA((context, box) -> findFromTop(context, box, Heightmap.Types.WORLD_SURFACE_WG, 1, 1, state -> state != NoiseColumn.SOLID && state.is(Blocks.LAVA))),
     /**
      * Somewhere between the highest and lowest solid blocks
      */
@@ -70,7 +69,7 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             int lowest = context.heightAccessor().getMinY();
             for(int y = lowest + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir()){
+                if(!column.isEmpty(y)){
                     lowest = y;
                     break;
                 }
@@ -99,7 +98,7 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             int lowest = context.heightAccessor().getMinY();
             for(int y = lowest + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir()){
+                if(!column.isEmpty(y)){
                     lowest = y;
                     break;
                 }
@@ -122,19 +121,19 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = t.getLeft();
             int y = height;
             for(int i = 0; i < 10 && y > min; i++){
-                if(column.getBlock(y).isAir())
+                if(column.isEmpty(y))
                     break;
                 y--;
             }
-            if(!column.getBlock(y).isAir())
+            if(!column.isEmpty(y))
                 return null;
             y--;
             for(int i = 0; i < 20; i++){
-                if(!column.getBlock(y).isAir())
+                if(!column.isEmpty(y))
                     break;
                 y--;
             }
-            if(!column.getBlock(y).isSolid())
+            if(!column.isSolid(y))
                 return null;
             return y;
         }).toArray(Integer[]::new);
@@ -161,7 +160,7 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             int lowest = context.heightAccessor().getMinY();
             for(int y = lowest + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir()){
+                if(!column.isEmpty(y)){
                     lowest = y;
                     break;
                 }
@@ -184,19 +183,19 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = t.getLeft();
             int y = height;
             for(int i = 0; i < 10 && y > min; i++){
-                if(column.getBlock(y).isAir())
+                if(column.isEmpty(y))
                     break;
                 y++;
             }
-            if(!column.getBlock(y).isAir())
+            if(!column.isEmpty(y))
                 return null;
             y++;
             for(int i = 0; i < 30; i++){
-                if(!column.getBlock(y).isAir())
+                if(!column.isEmpty(y))
                     break;
                 y++;
             }
-            if(!column.getBlock(y).isSolid())
+            if(!column.isSolid(y))
                 return null;
             return y;
         }).toArray(Integer[]::new);
@@ -223,7 +222,7 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             int lowest = context.heightAccessor().getMinY();
             for(int y = lowest + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir()){
+                if(!column.isEmpty(y)){
                     lowest = y;
                     break;
                 }
@@ -247,19 +246,19 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = t.getLeft();
             int y = height;
             for(int i = 0; i < 10 && y > min; i++){
-                if(column.getBlock(y).isSolid())
+                if(column.isSolid(y))
                     break;
                 y--;
             }
-            if(!column.getBlock(y).isSolid())
+            if(!column.isSolid(y))
                 return null;
             y -= 2;
             for(int i = 0; i < ySpan; i++){
-                if(!column.getBlock(y).isSolid())
+                if(!column.isSolid(y))
                     return null;
                 y--;
             }
-            if(!column.getBlock(y).isSolid() || !column.getBlock(y - 1).isSolid())
+            if(!column.isSolid(y) || !column.isSolid(y - 1))
                 return null;
             return y;
         }).toArray(Integer[]::new);
@@ -270,7 +269,7 @@ public enum StructurePlacement implements StringRepresentable {
         int average = (int)Math.round(Stream.of(heights).mapToInt(Integer::intValue).average().getAsDouble());
         if(!positions.stream().allMatch(t -> {
             NoiseColumn column = t.getLeft();
-            return column.getBlock(average).isSolid() && column.getBlock(average + ySpan).isSolid();
+            return column.isSolid(average) && column.isSolid(average + ySpan);
         }))
             return null;
 
@@ -285,7 +284,7 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState());
             int lowest = context.heightAccessor().getMinY();
             for(int y = lowest + 1; y < highest; y++){
-                if(!column.getBlock(y).isAir()){
+                if(!column.isEmpty(y)){
                     lowest = y;
                     break;
                 }
@@ -308,19 +307,20 @@ public enum StructurePlacement implements StringRepresentable {
             NoiseColumn column = t.getLeft();
             int y = height;
             for(int i = 0; i < 10 && y > min; i++){
-                if(column.getBlock(y).isAir())
+                if(column.isEmpty(y))
                     break;
                 y--;
             }
-            if(!column.getBlock(y).isAir())
+            if(!column.isEmpty(y))
                 return null;
             y--;
             for(int i = 0; i < 40; i++){
-                if(!column.getBlock(y).isAir())
+                if(!column.isEmpty(y))
                     break;
                 y--;
             }
-            if(!column.getBlock(y).is(Blocks.LAVA))
+            BlockState state = column.getBlock(y);
+            if(state == NoiseColumn.SOLID || !state.is(Blocks.LAVA))
                 return null;
             return y;
         }).toArray(Integer[]::new);
@@ -373,7 +373,7 @@ public enum StructurePlacement implements StringRepresentable {
         // If any pos did not find a block, fail
         if(IntStream.of(heights).anyMatch(y -> y <= context.heightAccessor().getMinY()))
             return null;
-        // Check if the found block is accepted
+        // Check if the found block is accepted, the state is null (NoiseColumn.SOLID) for solid ground
         if(positions.stream().anyMatch(pos -> !target.test(context.chunkGenerator().getBaseColumn(pos.getX(), pos.getZ(), context.heightAccessor(), context.randomState()).getBlock(pos.getY()))))
             return null;
 
