@@ -29,3 +29,6 @@ For future content, upcoming mods, and discussion, feel free to join the SuperMa
 [<img width='400' src='https://imgur.com/IG1us6p.png'>](https://discord.gg/QEbGyUYB2e)
 
 ![Separator](https://imgur.com/boQSGyP.png)
+
+### AI use
+Some bug fixes and features in this mod are made with the help of AI. Every change is reviewed by me before it is released.
